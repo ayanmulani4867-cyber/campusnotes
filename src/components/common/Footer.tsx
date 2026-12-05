@@ -13,7 +13,7 @@ export const Footer: React.FC = () => {
         <div className="max-w-md mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 text-center sm:text-left">
           <p>&copy; {new Date().getFullYear()} CampusNotes</p>
           <p className="font-medium text-slate-600">
-            Developed and Managed by Ayan Mulani
+            Developed and Managed 
           </p>
         </div>
       </footer>
@@ -87,7 +87,7 @@ export const Footer: React.FC = () => {
             &copy; {new Date().getFullYear()} CampusNotes
           </p>
           <p className="font-medium text-slate-600">
-            Developed and Managed by Ayan Mulani
+            Developed and Managed 
           </p>
         </div>
       </div>
