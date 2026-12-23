@@ -17,6 +17,7 @@ import {
   saveSemester,
   deleteSemester,
   seedStandardCseSem5Subjects,
+  seedStandardCseSem6Subjects,
   DEFAULT_SEMESTER_5,
 } from '../../services/firebaseService';
 import { Modal } from '../common/Modal';
@@ -517,6 +518,38 @@ export const SubjectManager: React.FC<SubjectManagerProps> = ({
     }
   };
 
+  const [seedingSem6, setSeedingSem6] = useState(false);
+
+  const handleSeedSem6Subjects = async () => {
+    const confirmSeed = window.confirm(
+      'This will add all 21 official CSE Semester 6 subjects (core, labs, Mega Project Phase-I, individual PEC-II/PEC-III, MDM-IV options, and audit courses) to the database without modifying existing subjects or other semesters. Proceed?'
+    );
+    if (!confirmSeed) return;
+
+    try {
+      setSeedingSem6(true);
+      const { added, skipped } = await seedStandardCseSem6Subjects();
+      await activityLogService.logActivity({
+        adminEmail: admin?.email,
+        adminUid: admin?.uid,
+        action: 'SUBJECT_CREATE',
+        resourceId: 'sem_6_bulk_seed',
+        resourceName: 'CSE Semester 6 Official Subjects',
+        result: 'SUCCESS',
+        metadata: { added, skipped },
+      });
+      toast.success(
+        'Semester 6 Subjects Synced',
+        `Added ${added} new subject(s)${skipped > 0 ? `, skipped ${skipped} existing` : ''}.`
+      );
+      await onRefresh();
+    } catch (err: unknown) {
+      toast.error('Sem 6 Sync Failed', err instanceof Error ? err.message : String(err));
+    } finally {
+      setSeedingSem6(false);
+    }
+  };
+
   const showSemesters = activeSection === 'semesters' || activeSection === 'both';
   const showSubjects = activeSection === 'subjects' || activeSection === 'both';
 
@@ -780,12 +813,23 @@ export const SubjectManager: React.FC<SubjectManagerProps> = ({
               <button
                 type="button"
                 onClick={handleSeedSubjects}
-                disabled={seeding || loading}
+                disabled={seeding || seedingSem6 || loading}
                 className="w-full sm:w-auto min-h-[40px] inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer"
                 title="Ensure the 9 standard Semester 5 subjects exist"
               >
                 <RefreshCw className={`w-3.5 h-3.5 text-slate-500 ${seeding ? 'animate-spin' : ''}`} />
                 <span>{seeding ? 'Verifying...' : 'Verify Sem 5 Subjects'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleSeedSem6Subjects}
+                disabled={seedingSem6 || seeding || loading}
+                className="w-full sm:w-auto min-h-[40px] inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 transition-colors cursor-pointer"
+                title="Add all 21 official Semester 6 subjects (preserves existing subjects)"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 text-blue-600 ${seedingSem6 ? 'animate-spin' : ''}`} />
+                <span>{seedingSem6 ? 'Syncing Sem 6...' : 'Sync Sem 6 Subjects'}</span>
               </button>
 
               <button

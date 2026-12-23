@@ -33,6 +33,8 @@ import {
 } from '../types';
 import {
   OFFICIAL_CSE_SEM_5_SUBJECTS,
+  OFFICIAL_CSE_SEM_6_SUBJECTS,
+  OFFICIAL_CSE_SUBJECTS,
   EXCLUDED_SUBJECT_NAMES,
   sanitizeSubjects,
 } from '../constants/subjects';
@@ -437,13 +439,13 @@ export async function getPublicSubjects(): Promise<Subject[]> {
         }
       }
 
-      // If database is empty or uninitialized, provide the 9 official subjects
+      // If database is empty or uninitialized, provide the official curriculum subjects
       if (subjectsList.length === 0) {
         const now = Date.now();
-        subjectsList = OFFICIAL_CSE_SEM_5_SUBJECTS.map((s) => ({
+        subjectsList = OFFICIAL_CSE_SUBJECTS.map((s) => ({
           ...s,
-          semesterId: 'sem_5',
-          semesterNumber: 5,
+          semesterId: s.semesterId || 'sem_5',
+          semesterNumber: s.semesterNumber ?? 5,
           createdAt: now,
           updatedAt: now,
         }));
@@ -483,7 +485,7 @@ export async function getSubjectForPublicRoute(subjectIdOrCode: string): Promise
   const norm = subjectIdOrCode.trim().toLowerCase();
 
   // 1. Static official list instant match
-  const staticMatch = OFFICIAL_CSE_SEM_5_SUBJECTS.find(
+  const staticMatch = OFFICIAL_CSE_SUBJECTS.find(
     (s) =>
       s.id.toLowerCase() === norm ||
       s.code.toLowerCase() === norm ||
@@ -493,8 +495,8 @@ export async function getSubjectForPublicRoute(subjectIdOrCode: string): Promise
     const now = Date.now();
     return {
       ...staticMatch,
-      semesterId: 'sem_5',
-      semesterNumber: 5,
+      semesterId: staticMatch.semesterId || 'sem_5',
+      semesterNumber: staticMatch.semesterNumber ?? 5,
       createdAt: now,
       updatedAt: now,
     };
@@ -1939,13 +1941,13 @@ export async function getAllSubjectsAdmin(): Promise<Subject[]> {
     }
   }
 
-  // Fallback to official 9 subjects if database is empty
+  // Fallback to official subjects if database is empty
   if (subjectsList.length === 0) {
     const now = Date.now();
-    subjectsList = OFFICIAL_CSE_SEM_5_SUBJECTS.map((s) => ({
+    subjectsList = OFFICIAL_CSE_SUBJECTS.map((s) => ({
       ...s,
-      semesterId: 'sem_5',
-      semesterNumber: 5,
+      semesterId: s.semesterId || 'sem_5',
+      semesterNumber: s.semesterNumber ?? 5,
       createdAt: now,
       updatedAt: now,
     }));
@@ -2810,6 +2812,79 @@ export async function seedStandardCseSem5Subjects(): Promise<void> {
   cacheService.clearAll();
 }
 
+/**
+ * Seed the official CSE Semester 6 subjects (core, labs, project, individual PEC-II/PEC-III,
+ * MDM-IV baskets, and audit courses) without altering other semesters or overwriting existing entries.
+ */
+export async function seedStandardCseSem6Subjects(): Promise<{ added: number; skipped: number }> {
+  if (!database) {
+    cacheService.clearAll();
+    return { added: 0, skipped: OFFICIAL_CSE_SEM_6_SUBJECTS.length };
+  }
+
+  // Ensure Semester 6 exists
+  try {
+    const sem6Ref = ref(database, 'semesters/sem_6');
+    const sem6Snap = await get(sem6Ref);
+    if (!sem6Snap.exists()) {
+      await set(sem6Ref, {
+        number: 6,
+        name: 'Semester 6',
+        description: 'Third Year Semester 6 curriculum',
+        active: true,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+      });
+    }
+  } catch (err) {
+    console.warn('Notice ensuring Semester 6 during seed:', err);
+  }
+
+  // Read existing subjects once to avoid overwriting edits or duplicating Sem 6 codes
+  const existingIds = new Set<string>();
+  const existingSem6Codes = new Set<string>();
+  try {
+    const subjectsSnap = await get(ref(database, 'subjects'));
+    if (subjectsSnap.exists()) {
+      const data = subjectsSnap.val();
+      for (const id of Object.keys(data)) {
+        existingIds.add(id);
+        const rec = data[id];
+        const isSem6 = rec?.semesterId === 'sem_6' || rec?.semesterNumber === 6;
+        if (isSem6 && rec?.code) {
+          existingSem6Codes.add(String(rec.code).trim().toUpperCase());
+        }
+      }
+    }
+  } catch (err) {
+    console.warn('Notice reading existing subjects during Sem 6 seed:', err);
+  }
+
+  let added = 0;
+  let skipped = 0;
+
+  for (const s of OFFICIAL_CSE_SEM_6_SUBJECTS) {
+    const normalizedCode = s.code.trim().toUpperCase();
+    if (existingIds.has(s.id) || existingSem6Codes.has(normalizedCode)) {
+      skipped++;
+      continue;
+    }
+
+    await saveSubject(
+      {
+        ...s,
+        semesterId: 'sem_6',
+        semesterNumber: 6,
+      },
+      false
+    );
+    added++;
+  }
+
+  cacheService.clearAll();
+  return { added, skipped };
+}
+
 // ==========================================
 // REAL-TIME SUBSCRIPTIONS
 // ==========================================
@@ -2817,10 +2892,10 @@ export async function seedStandardCseSem5Subjects(): Promise<void> {
 function getSanitizedDefaultSubjects(): Subject[] {
   const now = Date.now();
   return sanitizeSubjects(
-    OFFICIAL_CSE_SEM_5_SUBJECTS.map((s) => ({
+    OFFICIAL_CSE_SUBJECTS.map((s) => ({
       ...s,
-      semesterId: 'sem_5',
-      semesterNumber: 5,
+      semesterId: s.semesterId || 'sem_5',
+      semesterNumber: s.semesterNumber ?? 5,
       createdAt: now,
       updatedAt: now,
     }))

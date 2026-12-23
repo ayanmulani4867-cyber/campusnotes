@@ -11,7 +11,7 @@ import {
   getPublicMaterials,
   getPublicSubjects,
 } from '../services/firebaseService';
-import { OFFICIAL_CSE_SEM_5_SUBJECTS } from '../constants/subjects';
+import { OFFICIAL_CSE_SUBJECTS } from '../constants/subjects';
 import { MaterialCard } from '../components/materials/MaterialCard';
 import { MaterialCardSkeleton } from '../components/common/Skeleton';
 import { EmptyState } from '../components/common/EmptyState';
@@ -33,7 +33,7 @@ export const CategoryPage: React.FC = () => {
   const [subjects, setSubjects] = useState<Subject[]>(() => {
     const cached = cacheService.get<Subject[]>('public_subjects');
     if (cached && cached.length > 0) return cached;
-    return OFFICIAL_CSE_SEM_5_SUBJECTS.map((s) => ({
+    return OFFICIAL_CSE_SUBJECTS.map((s) => ({
       ...s,
       createdAt: 0,
       updatedAt: 0,
@@ -64,7 +64,7 @@ export const CategoryPage: React.FC = () => {
         setSubjects(
           subs && subs.length > 0
             ? subs
-            : OFFICIAL_CSE_SEM_5_SUBJECTS.map((s) => ({
+            : OFFICIAL_CSE_SUBJECTS.map((s) => ({
                 ...s,
                 createdAt: Date.now(),
                 updatedAt: Date.now(),
@@ -73,7 +73,7 @@ export const CategoryPage: React.FC = () => {
       } catch (err) {
         console.error('Error loading category materials:', err);
         setSubjects(
-          OFFICIAL_CSE_SEM_5_SUBJECTS.map((s) => ({
+          OFFICIAL_CSE_SUBJECTS.map((s) => ({
             ...s,
             createdAt: Date.now(),
             updatedAt: Date.now(),

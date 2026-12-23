@@ -17,7 +17,7 @@ import {
 import { sortStudyMaterialsAscending } from '../utils/materialSorting';
 import { MaterialCard } from '../components/materials/MaterialCard';
 import { cacheService } from '../services/cacheService';
-import { OFFICIAL_CSE_SEM_5_SUBJECTS } from '../constants/subjects';
+import { OFFICIAL_CSE_SUBJECTS } from '../constants/subjects';
 import {
   MaterialCardSkeleton,
   SubjectCardSkeleton,
@@ -36,7 +36,7 @@ export const HomePage: React.FC = () => {
   const [subjects, setSubjects] = useState<Subject[]>(() => {
     const cached = cacheService.get<Subject[]>('public_subjects');
     if (cached && cached.length > 0) return cached;
-    return OFFICIAL_CSE_SEM_5_SUBJECTS.map((s) => ({
+    return OFFICIAL_CSE_SUBJECTS.map((s) => ({
       ...s,
       createdAt: 0,
       updatedAt: 0,

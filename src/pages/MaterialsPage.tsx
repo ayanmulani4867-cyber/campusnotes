@@ -12,7 +12,7 @@ import { EmptyState } from '../components/common/EmptyState';
 import { FileText, RefreshCw } from 'lucide-react';
 import { compareMaterialsAscending } from '../utils/materialSorting';
 import { cacheService } from '../services/cacheService';
-import { OFFICIAL_CSE_SEM_5_SUBJECTS } from '../constants/subjects';
+import { OFFICIAL_CSE_SUBJECTS } from '../constants/subjects';
 
 export const MaterialsPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -29,7 +29,7 @@ export const MaterialsPage: React.FC = () => {
   const [subjects, setSubjects] = useState<Subject[]>(() => {
     const cached = cacheService.get<Subject[]>('public_subjects');
     if (cached && cached.length > 0) return cached;
-    return OFFICIAL_CSE_SEM_5_SUBJECTS.map((s) => ({
+    return OFFICIAL_CSE_SUBJECTS.map((s) => ({
       ...s,
       createdAt: 0,
       updatedAt: 0,

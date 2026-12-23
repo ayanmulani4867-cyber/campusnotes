@@ -12,7 +12,7 @@ import {
   RotateCcw,
 } from 'lucide-react';
 import { Subject, StudyMaterial, CATEGORIES, AcademicCategory } from '../types';
-import { OFFICIAL_CSE_SEM_5_SUBJECTS } from '../constants/subjects';
+import { OFFICIAL_CSE_SUBJECTS } from '../constants/subjects';
 import {
   subscribeToPublicSubjects,
   subscribeToPublicSemesters,
@@ -35,7 +35,7 @@ export const SubjectDetailPage: React.FC = () => {
   const [subject, setSubject] = useState<Subject | null>(() => {
     if (!subjectId) return null;
     const rawId = decodeURIComponent(subjectId).trim().toLowerCase();
-    const match = OFFICIAL_CSE_SEM_5_SUBJECTS.find(
+    const match = OFFICIAL_CSE_SUBJECTS.find(
       (s) =>
         s.id.toLowerCase() === rawId ||
         s.code.toLowerCase() === rawId ||
@@ -63,7 +63,7 @@ export const SubjectDetailPage: React.FC = () => {
   const [subjectLoading, setSubjectLoading] = useState<boolean>(() => {
     if (!subjectId) return true;
     const rawId = decodeURIComponent(subjectId).trim().toLowerCase();
-    return !OFFICIAL_CSE_SEM_5_SUBJECTS.some(
+    return !OFFICIAL_CSE_SUBJECTS.some(
       (s) =>
         s.id.toLowerCase() === rawId ||
         s.code.toLowerCase() === rawId ||
@@ -128,7 +128,7 @@ export const SubjectDetailPage: React.FC = () => {
     });
 
     // 2. Instant matching from static curriculum
-    const instantMatch = OFFICIAL_CSE_SEM_5_SUBJECTS.find(
+    const instantMatch = OFFICIAL_CSE_SUBJECTS.find(
       (s) =>
         s.id.toLowerCase() === normalized ||
         s.code.toLowerCase() === normalized ||

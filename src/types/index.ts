@@ -89,7 +89,7 @@ export const MATERIAL_TYPE_OPTIONS: { id: AcademicCategory; label: string }[] = 
 
 /**
  * Returns true if the subject is an official Laboratory course
- * (e.g. 23CS3504, 23CS3505, 23CS3506). Laboratory courses host Experiments, not Assignments.
+ * (e.g. Sem 5: 23CS3504–23CS3506, Sem 6: 23CS3606–23CS3608). Laboratory courses host Experiments, not Assignments.
  */
 export function isLabSubject(subject?: { code?: string; name?: string } | null): boolean {
   if (!subject) return false;
@@ -99,6 +99,9 @@ export function isLabSubject(subject?: { code?: string; name?: string } | null):
     code === '23CS3504' ||
     code === '23CS3505' ||
     code === '23CS3506' ||
+    code === '23CS3606' ||
+    code === '23CS3607' ||
+    code === '23CS3608' ||
     name.includes('laboratory') ||
     name.includes(' lab')
   );

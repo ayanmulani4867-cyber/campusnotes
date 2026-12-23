@@ -1,11 +1,11 @@
 import { StudyMaterial, CATEGORIES } from '../types';
-import { OFFICIAL_CSE_SEM_5_SUBJECTS } from '../constants/subjects';
+import { OFFICIAL_CSE_SUBJECTS } from '../constants/subjects';
 
 /**
- * Ordered list of official CSE Semester 5 subject IDs to ensure
- * canonical subject order (e.g. 23CS3501 AJP -> 23CS3502 DAA -> etc.)
+ * Ordered list of official CSE subject IDs (Semester 5 & 6) to ensure
+ * canonical subject order (e.g. 23CS3501 -> ..., 23CS3601 -> ...)
  */
-const SUBJECT_ORDER: string[] = OFFICIAL_CSE_SEM_5_SUBJECTS.map((s) => s.id);
+const SUBJECT_ORDER: string[] = OFFICIAL_CSE_SUBJECTS.map((s) => s.id);
 
 /**
  * Ordered list of academic categories (e.g. notes -> assignments -> experiments -> etc.)

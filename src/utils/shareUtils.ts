@@ -1,5 +1,5 @@
 import { cacheService } from '../services/cacheService';
-import { OFFICIAL_CSE_SEM_5_SUBJECTS } from '../constants/subjects';
+import { OFFICIAL_CSE_SUBJECTS } from '../constants/subjects';
 import { Subject } from '../types';
 
 export interface ShareMaterialMetadata {
@@ -18,7 +18,7 @@ export interface ShareMaterialMetadata {
  * Resolves the clean, official subject name dynamically using:
  * 1. An explicitly provided Subject object or { name: string }
  * 2. Active subjects cached from Firebase RTDB in cacheService ('public_subjects')
- * 3. Static OFFICIAL_CSE_SEM_5_SUBJECTS catalog
+ * 3. Static OFFICIAL_CSE_SUBJECTS catalog
  * Returns null if subject is unavailable so the field can be omitted cleanly.
  */
 export function resolveSubjectName(
@@ -47,7 +47,7 @@ export function resolveSubjectName(
     // Non-browser or test runner environment
   }
 
-  const staticMatch = OFFICIAL_CSE_SEM_5_SUBJECTS.find(
+  const staticMatch = OFFICIAL_CSE_SUBJECTS.find(
     (s) =>
       s.id === material.subjectId ||
       (s.code && s.code.toLowerCase() === material.subjectId?.toLowerCase())

@@ -139,7 +139,7 @@ console.log(`- Invalid PDF headers: ${invalidHeaders}`);
 // Verify subjects catalog exclusions
 console.log('\nVerifying Catalog Safety (No Excluded Subjects):');
 const subjectsContent = fs.readFileSync('src/constants/subjects.ts', 'utf8');
-const excluded = ['Aptitude Skills', 'Language Skills', 'Mini Project'];
+const excluded = ['Aptitude Skills-III', 'Language Skills-III', 'Mini Project – III', 'Mini Project - III'];
 let foundExcluded = false;
 for (const ex of excluded) {
   if (subjectsContent.includes(`name: '${ex}`) || subjectsContent.includes(`name: "${ex}`)) {
@@ -149,7 +149,7 @@ for (const ex of excluded) {
   }
 }
 if (!foundExcluded) {
-  console.log('PASSED: All excluded subjects (Aptitude Skills-III, Language Skills-III, Mini Project-III) are completely excluded from catalog.');
+  console.log('PASSED: All excluded Sem 5 subjects (Aptitude Skills-III, Language Skills-III, Mini Project-III) are completely excluded from catalog.');
 }
 
 console.log('\n====================================================');

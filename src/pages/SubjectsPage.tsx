@@ -5,7 +5,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { Subject, StudyMaterial, Semester } from '../types';
-import { OFFICIAL_CSE_SEM_5_SUBJECTS } from '../constants/subjects';
+import { OFFICIAL_CSE_SUBJECTS } from '../constants/subjects';
 import {
   subscribeToPublicSubjects,
   subscribeToPublicMaterials,
@@ -23,10 +23,10 @@ export const SubjectsPage: React.FC = () => {
   const [subjects, setSubjects] = useState<Subject[]>(() => {
     const cached = cacheService.get<Subject[]>('public_subjects');
     if (cached && cached.length > 0) return cached;
-    return OFFICIAL_CSE_SEM_5_SUBJECTS.map((s) => ({
+    return OFFICIAL_CSE_SUBJECTS.map((s) => ({
       ...s,
-      semesterId: 'sem_5',
-      semesterNumber: 5,
+      semesterId: s.semesterId || 'sem_5',
+      semesterNumber: s.semesterNumber ?? 5,
       createdAt: 0,
       updatedAt: 0,
     }));
@@ -50,7 +50,7 @@ export const SubjectsPage: React.FC = () => {
   });
   const [loading, setLoading] = useState<boolean>(() => {
     const cached = cacheService.get<Subject[]>('public_subjects');
-    return (!cached || cached.length === 0) && OFFICIAL_CSE_SEM_5_SUBJECTS.length === 0;
+    return (!cached || cached.length === 0) && OFFICIAL_CSE_SUBJECTS.length === 0;
   });
 
   useEffect(() => {
