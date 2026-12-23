@@ -688,6 +688,15 @@ export const AdminDashboardPage: React.FC = () => {
             );
           })}
 
+          <button
+            type="button"
+            onClick={() => logout()}
+            className="w-full min-h-[44px] flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-medium text-slate-700 hover:text-rose-600 hover:bg-rose-50 active:bg-rose-100 text-left transition-colors"
+          >
+            <LogOut className="w-4 h-4 text-slate-400" />
+            <span>Logout</span>
+          </button>
+
           <div className="pt-2 mt-2 border-t border-slate-100 space-y-1">
             <button
               type="button"
@@ -711,15 +720,6 @@ export const AdminDashboardPage: React.FC = () => {
             >
               <Key className="w-4 h-4 text-slate-400" />
               <span>Change Password</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => logout()}
-              className="w-full min-h-[44px] flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-xs font-medium text-slate-600 hover:text-rose-600 hover:bg-rose-50 active:bg-rose-100 text-left transition-colors"
-            >
-              <LogOut className="w-4 h-4 text-slate-400" />
-              <span>Logout</span>
             </button>
           </div>
         </div>
@@ -789,6 +789,15 @@ export const AdminDashboardPage: React.FC = () => {
                 </button>
               );
             })}
+
+            <button
+              type="button"
+              onClick={() => logout()}
+              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:text-rose-600 hover:bg-rose-50 transition-colors text-left cursor-pointer"
+            >
+              <LogOut className="w-4 h-4 text-slate-400" />
+              <span>Logout</span>
+            </button>
           </nav>
         </div>
 
@@ -811,15 +820,6 @@ export const AdminDashboardPage: React.FC = () => {
           >
             <Key className="w-4 h-4 text-slate-400" />
             <span>Change Password</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => logout()}
-            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:text-rose-600 hover:bg-rose-50 transition-colors text-left"
-          >
-            <LogOut className="w-4 h-4 text-slate-400" />
-            <span>Logout</span>
           </button>
         </div>
       </aside>
